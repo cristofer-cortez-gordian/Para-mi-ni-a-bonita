@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña bonita ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Fondo suave y relajante animado */
+            background: linear-gradient(135deg, #fce4ec, #f8bbd0, #e1bee7);
+            background-size: 200% 200%;
+            animation: gradient 6s ease infinite;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+            color: #4a148c;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .tarjeta {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(106, 27, 154, 0.15);
+            max-width: 85%;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #37474f;
+        }
+
+        button {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+        }
+
+        button:active {
+            background-color: #c2185b;
+        }
+
+        .corazon {
+            position: absolute;
+            font-size: 2rem;
+            animation: flotarArriba 4s linear forwards;
+            opacity: 0.9;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes flotarArriba {
+            0% { 
+                transform: translateY(100vh) scale(0.5); 
+                opacity: 1; 
+            }
+            100% { 
+                transform: translateY(-10vh) scale(1.5); 
+                opacity: 0; 
+            }
+        }
+
+        /* Animación para simular la vibración en pantalla */
+        @keyframes vibrarVisual {
+            0% { transform: translateX(0) scale(0.95); }
+            20% { transform: translateX(-4px) scale(0.95); }
+            40% { transform: translateX(4px) scale(0.95); }
+            60% { transform: translateX(-4px) scale(0.95); }
+            80% { transform: translateX(4px) scale(0.95); }
+            100% { transform: translateX(0) scale(1); }
+        }
+
+        .efecto-vibracion {
+            animation: vibrarVisual 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tarjeta">
+        <h1>Un ratito de paz para que te sientas mejor 🌸</h1>
+        <p>Sé que los cólicos son horribles. Te hice esto súper rápido para acompañarte mientras descansas. Te quiero muchísimo.</p>
+        <button onclick="generarCorazones()">Apapacho virtual aquí</button>
+    </div>
+
+    <script>
+        function generarCorazones() {
+            // 1. Efecto de vibración visual en la tarjeta
+            const tarjeta = document.querySelector('.tarjeta');
+            tarjeta.classList.remove('efecto-vibracion'); // Resetea la animación
+            void tarjeta.offsetWidth; // Fuerza al navegador a reiniciar el CSS
+            tarjeta.classList.add('efecto-vibracion'); // Aplica el movimiento
+
+            // 2. Intento de vibración real (por si acaso usa otro dispositivo)
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+
+            // 3. Generación de los emojis flotantes
+            const emojis = ['💖', '🌸', '✨', '🥺'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const corazon = document.createElement('div');
+                    const emojiAleatorio = emojis[Math.floor(Math.random() * emojis.length)];
+                    
+                    corazon.innerHTML = emojiAleatorio;
+                    corazon.classList.add('corazon');
+                    
+                    // Posición y velocidad aleatoria para que se vea natural
+                    corazon.style.left = Math.random() * 100 + 'vw';
+                    corazon.style.animationDuration = Math.random() * 2 + 3 + 's';
+                    
+                    document.body.appendChild(corazon);
+
+                    // Eliminar el elemento después para no saturar su teléfono
+                    setTimeout(() => {
+                        corazon.remove();
+                    }, 5000);
+                }, i * 150); 
+            }
+        }
+    </script>
+
+</body>
+</html>
